@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== EDIT per client: tab title + link-preview text (WhatsApp, Facebook, LinkedIn, Google) ===== -->
+  <title>Client Name | Coming Soon</title>
+  <meta name="description" content="Client Name is getting a new website. Sign up to be notified when we launch.">
+  <meta property="og:title" content="Client Name | Coming Soon">
+  <meta property="og:description" content="Our new website is launching soon. Sign up to be notified.">
+  <!-- Must be a full https:// address, or the preview picture won't show -->
+  <meta property="og:image" content="https://YOUR-DOMAIN.com/assets/images/bg.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <!-- Remove this line when the client wants the page to appear in search results -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- ===== END EDIT ===== -->
+
+  <meta name="theme-color" content="#1b1718">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script src="config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <!--
+    Content below is filled in from config.js.
+    The text here is only a fallback shown if JavaScript is turned off.
+  -->
+  <main class="page">
+    <header class="logo">
+      <img id="logo" src="assets/images/logo.svg" alt="Client Name logo" width="146" height="42">
+      <p id="logo-text" class="logo-text" hidden></p>
+    </header>
+
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline">We'll be back <span class="highlight">soon!</span></h1>
+      <p id="message" class="message">We're giving our website a fresh new look. Please check back shortly.</p>
+    </section>
+
+    <form id="newsletter" class="newsletter" novalidate hidden>
+      <label id="email-label" for="email" class="visually-hidden">Email address</label>
+      <div class="newsletter-row">
+        <input id="email" class="newsletter-input" type="email" name="email"
+               autocomplete="email" inputmode="email" required
+               placeholder="Your email address">
+        <button id="newsletter-button" class="btn" type="submit">Notify me</button>
+      </div>
+      <!-- Spam trap: real people never see or fill this field -->
+      <input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <section id="countdown" class="countdown" aria-labelledby="countdown-intro" hidden>
+      <p id="countdown-intro" class="countdown-intro">Our new website launches in</p>
+      <div class="timer" role="timer" aria-live="off">
+        <div class="time-box"><span class="time" id="days">0</span><span class="time-label" id="label-days">Days</span></div>
+        <div class="time-box"><span class="time" id="hours">00</span><span class="time-label" id="label-hours">Hours</span></div>
+        <div class="time-box"><span class="time" id="minutes">00</span><span class="time-label" id="label-minutes">Minutes</span></div>
+        <div class="time-box"><span class="time" id="seconds">00</span><span class="time-label" id="label-seconds">Seconds</span></div>
+      </div>
+      <p id="launch-date" class="launch-date" hidden></p>
+    </section>
+
+    <p id="launched" class="launched" role="status" hidden></p>
+
+    <nav id="social" class="social" aria-label="Social media" hidden>
+      <ul id="social-list"></ul>
+    </nav>
+
+    <p id="contact" class="contact" hidden></p>
+  </main>
+
+  <footer class="footer">
+    <p><span id="copyright"></span> <span id="credit"></span></p>
+  </footer>
+</body>
+</html>

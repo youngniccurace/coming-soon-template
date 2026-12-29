@@ -1,0 +1,325 @@
+/* =====================================================================
+   Coming Soon template: styles
+   Colours and the background image can be changed from config.js (theme).
+   The defaults live in :root below.
+   ===================================================================== */
+
+:root {
+  --accent: #e00070;          /* button gradient start   */
+  --accent-2: #cc4100;        /* button gradient end     */
+  --highlight: #ff4d57;       /* highlighted headline word */
+  --text: #ffffff;
+  --text-muted: #e6e6e6;
+  --surface: rgba(255, 255, 255, 0.12);
+  --overlay: 0.6;             /* 0 = no darkening, 1 = black */
+  --bg-color: #1b1718;
+  --bg-image: url("../images/bg.jpg");
+  --radius: 999px;
+  --font: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Browsers that understand it get the smaller WebP; the rest keep the JPG */
+@supports (background-image: image-set(url("x.webp") type("image/webp"))) {
+  :root {
+    --bg-image: image-set(url("../images/bg.webp") type("image/webp"), url("../images/bg.jpg") type("image/jpeg"));
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-color);
+}
+
+/* Background image + dark overlay on a fixed layer (smooth on mobile, unlike background-attachment: fixed) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(0, 0, 0, calc(var(--overlay) - 0.1)), rgba(0, 0, 0, calc(var(--overlay) + 0.1))),
+    var(--bg-image) center / cover no-repeat;
+}
+
+img,
+svg { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+/* Clear keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] { display: none !important; }
+
+/* ---------- Layout ---------- */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vh, 4rem) 1.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+  animation: fade-in 0.6s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Logo ---------- */
+.logo img {
+  width: auto;
+  max-width: 160px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.logo-text {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Headline ---------- */
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.highlight { color: var(--highlight); }
+
+.message {
+  margin: 1.25rem auto 0;
+  max-width: 36em;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-muted);
+}
+
+/* ---------- Newsletter ---------- */
+.newsletter {
+  width: 100%;
+  max-width: 460px;
+}
+
+.newsletter-row {
+  display: flex;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: rgba(40, 40, 40, 0.55);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.newsletter-row:focus-within {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.45);
+}
+
+.newsletter-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.newsletter-input::placeholder { color: #d0d0d0; }
+
+/* The row shows the focus ring, so the input itself doesn't need one */
+.newsletter-input:focus-visible { outline: none; }
+
+.newsletter-input[aria-invalid="true"] { color: #ffd0d3; }
+
+.btn {
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(45deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.2s, transform 0.2s;
+}
+
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.7; cursor: wait; }
+
+.form-status {
+  min-height: 1.5em;
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+
+.form-status.is-success { color: #a8f0c0; }
+.form-status.is-error { color: #ffc2c6; }
+
+/* ---------- Countdown ---------- */
+.countdown-intro {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.countdown { width: 100%; }
+
+/* Always four across: the circles shrink on small phones instead of wrapping */
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 100px));
+  justify-content: center;
+  gap: clamp(0.5rem, 3vw, 1.25rem);
+}
+
+.time-box {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.time {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.launch-date {
+  margin: 1.1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.launched {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* ---------- Social & contact ---------- */
+.social ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;               /* comfortable touch target */
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.social a:hover {
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.social svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.contact {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.contact a { text-underline-offset: 3px; }
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 1rem 1.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer p { margin: 0; }
+.footer a { text-underline-offset: 3px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 420px) {
+  .newsletter-row {
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 24px;
+  }
+  .newsletter-input { min-height: 48px; text-align: center; }
+  .social ul { gap: 0.25rem; }
+  .social a { width: 40px; height: 40px; }
+}
+
+/* ---------- Respect "reduce motion" settings ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
